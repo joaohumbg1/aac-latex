@@ -1,0 +1,32 @@
+# LaTeX build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.dvi
+*.ps
+*.eps
+*.synctex.gz
+*.synctex
+*-blx.bib
+*.run.xml
+
+main.pdf
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+*~
+
+# IDE and Editor
+.idea/
+
+# OS
+Thumbs.db

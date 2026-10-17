@@ -1,0 +1,33 @@
+% =======================================================================
+% # Packages                                                            #
+% =======================================================================
+
+% Silencing some warnings
+\usepackage{silence}
+
+\WarningFilter[minitocWarnings]{minitoc(hints)}{}
+\ActivateWarningFilters[minitocWarnings]
+
+\WarningFilter[inputencWarnings]{inputenc}{}
+\ActivateWarningFilters[inputencWarnings]
+
+% +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\usepackage[acronyms, section=part
+]{glossaries}
+\usepackage{float}
+\usepackage{pdfpages}
+\usepackage{bookmark}
+\usepackage{cleveref}
+
+\makeatletter
+\hypersetup{
+    colorlinks=false,
+    breaklinks=true,
+    bookmarksnumbered=false,
+    bookmarksopen=true,
+    linktoc=all,
+    pdfencoding=unicode,
+    pdftitle={\th@title},
+    pdfauthor={\@author}
+}
+\makeatother

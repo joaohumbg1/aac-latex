@@ -1,0 +1,32 @@
+\documentclass[10pt]{aac}
+
+\title{Regulamento Interno da Secção de Desportos Náuticos da AAC}
+\author{Secção de Desportos Náuticos}
+% \watermarktext{MODELO}
+
+% +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\input{config.tex}
+\input{packages.tex}
+
+% +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\graphicspath{{./resources/}{./img/}}
+
+\begin{document}
+	\selectlanguage{portuguese}
+
+	%\null % Important because \includepdf right after \begin{document}
+	% without previous text gives an error
+	\subimport{document/}{cover}
+
+	% =======================================================================
+	% # Índice
+	% =======================================================================
+	\tableofcontents
+
+    \newpage
+	% =======================================================================
+	% # Documento
+	% =======================================================================
+	\subimport{document/}{main}
+
+\end{document}
