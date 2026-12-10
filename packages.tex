@@ -1,23 +1,18 @@
 % =======================================================================
 % # Packages                                                            #
 % =======================================================================
-
-% Silencing some warnings
-\usepackage{silence}
-
-\WarningFilter[minitocWarnings]{minitoc(hints)}{}
-\ActivateWarningFilters[minitocWarnings]
-
-\WarningFilter[inputencWarnings]{inputenc}{}
-\ActivateWarningFilters[inputencWarnings]
-
-% +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-\usepackage[acronyms, section=part
-]{glossaries}
 \usepackage{float}
-\usepackage{pdfpages}
 \usepackage{bookmark}
 \usepackage{cleveref}
+\usepackage{booktabs}
+\usepackage{array}
+
+% Regra da nota de rodapé com a largura total do texto
+\renewcommand{\footnoterule}{%
+    \kern-3pt
+    \hrule width \textwidth
+    \kern2.6pt
+}
 
 \makeatletter
 \hypersetup{

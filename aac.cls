@@ -140,38 +140,24 @@
 	\setlength{\belowdisplayshortskip}{0pt}
 }
 
-\RequirePackage{fontspec}
-% \setmainfont{Times New Roman}
-
 \renewcommand{\emph}{\textit}
 \setcounter{secnumdepth} {4}
 
-\RequirePackage{iftex}
-\ifPDFTeX
-   \usepackage[utf8]{inputenc}
-   \usepackage[T1]{fontenc}
-   \usepackage{lmodern}
-\else
-   \ifXeTeX
-	 \usepackage{fontspec}
-   \else
-		\usepackage{luatextra}
-		\setmainfont{Poppins}[
-			Extension 		= .ttf,
-			Path			= ./resources/,
-			BoldFont    	= *-SemiBold,
-			ItalicFont  	= *-LightItalic,
-			BoldItalicFont 	= *-SemiBoldItalic,
-		]
-
-		\newfontfamily\poppinsregular{Poppins-Regular}[
-			Extension       = .ttf,
-			Path            = ./resources/,
-			BoldFont    	= *-SemiBold,
-		]
-   \fi
-   \defaultfontfeatures{Ligatures=TeX}
-\fi
+% Requer LuaLaTeX ou XeLaTeX (fontspec)
+\RequirePackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Poppins}[
+	Extension 		= .ttf,
+	Path			= ./resources/,
+	BoldFont    	= *-SemiBold,
+	ItalicFont  	= *-LightItalic,
+	BoldItalicFont 	= *-SemiBoldItalic,
+]
+\newfontfamily\poppinsregular{Poppins-Regular}[
+	Extension       = .ttf,
+	Path            = ./resources/,
+	BoldFont    	= *-SemiBold,
+]
 
 % ======================================================================
 % # Página de Capa - Comandos
@@ -198,6 +184,13 @@
 % Título apresentado na capa - Opcional (por omissão usa \title)
 \newcommand*{\covertitle}[1]{\th@StoreIn{\th@covertitle}{#1}}
 \newcommand*{\th@covertitle}{\th@title}
+
+% Texto do cabeçalho das páginas - Opcional (por omissão usa \title)
+\newcommand*{\headertext}[1]{\th@StoreIn{\th@headertext}{#1}}
+\newcommand*{\th@headertext}{\th@title}
+
+% Nome do PDF final - lido pelo .latexmkrc (não tem efeito no LaTeX)
+\newcommand*{\outputname}[1]{}
 
 % Número de colunas do corpo - Opcional: \setcolumns{1} ou \setcolumns{2}
 % Vazio => mantém o valor por omissão da classe (2 colunas).
@@ -367,7 +360,7 @@
 	{\bfseries \subsectionname\space\thesubsection}
 	{0pt}
 	{\poppinsregular}
-\titlespacing{\part}	% Set the spacing around the title
+\titlespacing{\subsection}	% Set the spacing around the title
 	{0pt}					% Left
 	{10pt}					% Above
 	{10pt}					% Below
@@ -493,47 +486,14 @@
 	\fi
 }
 
-\fancypagestyle{titlepage}
-{
-	\fancyhf{}  % Limpa o cabeçalho e o rodapé
-
-	\fancyhead[L]{
-	  \begin{minipage}{\dimexpr \textwidth-3cm\relax} % Ajusta a largura para dar espaço para imagem
-		\fontsize{14pt}{18pt}\selectfont\poppinsregular Associação Académica de Coimbra\\
-		\fontsize{7pt}{7pt}\selectfont\poppinsregular
-		Comendador da Ordem Militar de Cristo e da Ordem Militar de Sant’iago de Espada
-		\fontsize{7pt}{7pt}\selectfont\poppinsregular Membro Honorário da Ordem do Infante D.Henrique
-		\fontsize{7pt}{7pt}\selectfont\poppinsregular Membro Honorário da Ordem da Liberdade
-		\fontsize{7pt}{7pt}\selectfont\poppinsregular Medalha de Mérito Cultural
-		\fontsize{7pt}{7pt}\selectfont\poppinsregular Medalha de Ouro da Cidade de Coimbra
-		\fontsize{7pt}{7pt}\selectfont\poppinsregular Medalha Honorífica da Universidade de Coimbra
-		\fontsize{7pt}{7pt}\selectfont\poppinsregular Troféu Olímpico do Comité Olímpico Português
-		\fontsize{7pt}{7pt}\selectfont\poppinsregular Instituição de Utilidade Pública
-		\end{minipage}%
-	  \hfill
-	  \begin{minipage}{3cm}
-		\begin{flushright}%
-			\aacheaderlogos{1.1cm}%
-		\end{flushright}%
-	  \end{minipage}
-	  \renewcommand{\headrulewidth}{0.1pt}  % Linha do cabeçalho
-	  \vspace{-1em} % Move a linha do cabeçalho para cima em 1em
-	}
-	\fancyheadoffset[L]{1em\relax}
-	\fancyheadoffset[R]{-1em\relax}
-	\fancyfootoffset[L]{1em\relax}
-	\fancyfootoffset[R]{-1em\relax}
-}
-
 \fancypagestyle{aac}
 {
 	\fancyhf{}  % Limpa o cabeçalho e o rodapé
 
 	\fancyhead[L]{
-	  \begin{minipage}{\dimexpr \textwidth-3cm\relax} % Ajusta a largura para permitir espaço para a imagem
+	  \begin{minipage}{\dimexpr \textwidth-3cm\relax} % Ajusta a largura para dar espaço para imagem
 		\fontsize{14pt}{18pt}\selectfont\poppinsregular
-		Regulamento Interno da Secção de \\
-		Desportos Náuticos da AAC
+		\th@headertext
 		\fontsize{12pt}{18pt}\selectfont \textbf\headertitle    \end{minipage}%
 	  \hfill
 	  \begin{minipage}{3cm}
@@ -552,7 +512,7 @@
 	\renewcommand{\footrulewidth}{0.1pt}  % Linha do rodapé
 	\fancyfoot[C]{%
 		\makebox[\textwidth][s]{%  % Cria uma caixa que se estende pela largura do texto
-			\fontsize{9pt}{11pt}\selectfont%  % Define o tamanho da fonte para 9pt e a altura da linha para 11pt
+			\fontsize{9pt}{11pt}\selectfont%  % 9pt fonte e a altura da linha 11pt
 			\hspace*{-\dimexpr\parindent+\leftskip}%  % Remove o recuo à esquerda
 			Rua Padre António Vieira, S/N, 3000-315, Coimbra%
 			\hfill
@@ -575,9 +535,10 @@
 % # Marca de água
 % ======================================================================
 \newcommand*{\watermarktext}[1]{\th@StoreIn{\th@watermarktext}{#1}}
-\newcommand*{\th@watermarktext}
+\newcommand*{\th@watermarktext}{}
 
-\ifstrempty{\th@watermarktext}
+% Avaliado no fim do preâmbulo, depois de main.tex definir \watermarktext
+\AtEndPreamble{\ifdefempty{\th@watermarktext}
 	{}
 	{
 		\usepackage{background}
@@ -589,7 +550,7 @@
 			position=current page.center, % Posição da marca de água
 			contents={\th@watermarktext}  % Conteúdo da marca de água
 		}
-	}
+	}}
 
 % ======================================================================
 % # Configurações gerais
